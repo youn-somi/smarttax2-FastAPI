@@ -1,0 +1,351 @@
+.customer-list-page {
+    min-height: 100vh;
+    background: #f7f2e8;
+    padding: 42px 40px 80px;
+    box-sizing: border-box;
+}
+
+.customer-list-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.customer-list-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.customer-list-header > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.customer-list-small-title {
+    margin: 0 0 8px;
+    color: #b57900;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.customer-list-header h1 {
+    margin: 0;
+    color: #171717;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: -2px;
+}
+
+.customer-list-count {
+    margin: 8px 0 0;
+    color: #aaa08f;
+    font-size: 14px;
+}
+
+.customer-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 145px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 10px;
+    background: #f5b91d;
+    color: #3f300c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.customer-add-button:hover {
+    background: #e9aa09;
+}
+
+.customer-list-card {
+    padding: 18px;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(94, 77, 43, 0.06);
+}
+
+.customer-item {
+    display: flex;
+    align-items: center;
+    min-height: 125px;
+    padding: 22px 20px;
+    border: 1px solid #ead9b8;
+    border-radius: 16px;
+    background: #fffdf9;
+    box-sizing: border-box;
+}
+
+.customer-item + .customer-item {
+    margin-top: 14px;
+}
+
+.customer-number {
+    width: 120px;
+    min-width: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-right: 24px;
+    border-right: 1px solid #eadfca;
+    box-sizing: border-box;
+}
+
+.customer-number span {
+    margin-bottom: 10px;
+    color: #aaa08f;
+    font-size: 12px;
+}
+
+.customer-number strong {
+    color: #b57900;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.customer-info {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr 1fr 1.6fr;
+    margin-left: 24px;
+}
+
+.customer-info > div {
+    min-width: 0;
+    padding: 0 18px;
+    border-right: 1px solid #eadfca;
+    box-sizing: border-box;
+}
+
+.customer-info > div:first-child {
+    padding-left: 0;
+}
+
+.customer-info > div:last-child {
+    border-right: none;
+}
+
+.customer-info span {
+    display: block;
+    margin-bottom: 10px;
+    color: #aaa08f;
+    font-size: 12px;
+}
+
+.customer-info strong {
+    display: block;
+    overflow: hidden;
+    color: #28231c;
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.customer-actions {
+    width: 105px;
+    min-width: 105px;
+    margin-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.customer-edit-button,
+.customer-delete-button {
+    width: 100%;
+    height: 36px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.customer-edit-button {
+    border: none;
+    background: #f7c53b;
+    color: #3e310f;
+    text-decoration: none;
+}
+
+.customer-delete-button {
+    border: 1px solid #ff6d63;
+    background: #ffffff;
+    color: #e44d44;
+}
+
+.customer-edit-button:hover {
+    background: #edb727;
+}
+
+.customer-delete-button:hover {
+    background: #fff5f4;
+}
+
+.customer-empty {
+    padding: 80px 20px;
+    text-align: center;
+    color: #aaa08f;
+    font-size: 14px;
+}
+
+/* ========================= 
+   고객 목록 페이징 단추 스타일 추가 (다른 페이지와 디자인 통일)
+   ========================= */
+
+.customer-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 35px 0 20px 0;
+}
+
+/* 이전, 다음 및 페이지 번호 버튼 공통 디자인 */
+.customer-pagination button {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 1px solid #ead9b8;
+    border-radius: 10px;
+
+    color: #765a43;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(120, 80, 30, 0.04);
+    transition: all 0.2s ease;
+}
+
+.customer-pagination button:hover:not(:disabled) {
+    border-color: #d1b18d;
+    background: #fffaf0;
+    color: #9a5a25;
+}
+
+/* 비활성화 상태 (첫/마지막 페이지) */
+.customer-pagination button:disabled {
+    background: #f5f5f5;
+    border-color: #e5e5e5;
+    color: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* 현재 선택된 페이지 강조 (active 클래스 적용 시) */
+.customer-pagination button.active {
+    background: #f5b91d;
+    border-color: #e9aa09;
+    color: #3f300c;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(130, 85, 20, 0.12);
+}
+
+/* 화면이 좁아졌을 때 */
+@media (max-width: 900px) {
+
+    .customer-list-page {
+        padding: 30px 20px 60px;
+    }
+
+    .customer-list-header h1 {
+        font-size: 34px;
+    }
+
+    .customer-item {
+        align-items: stretch;
+        flex-wrap: wrap;
+    }
+
+    .customer-number {
+        width: 90px;
+        min-width: 90px;
+    }
+
+    .customer-info {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 20px;
+    }
+
+    .customer-info > div:nth-child(2) {
+        border-right: none;
+    }
+
+    .customer-info > div:nth-child(4) {
+        border-right: none;
+    }
+
+    .customer-actions {
+        width: 100%;
+        min-width: 100%;
+        margin: 20px 0 0;
+        flex-direction: row;
+    }
+
+    .customer-edit-button,
+    .customer-delete-button {
+        flex: 1;
+    }
+}
+
+/* 고객명 검색창 */
+.customer-search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: flex-start;
+}
+
+.customer-search-bar input {
+    width: 220px; /* 320px에서 더 줄여서 아담하게 고정 */
+    flex: none;
+    height: 48px;
+    padding: 0 18px;
+    border: 1px solid #ead9b8;
+    border-radius: 10px;
+    background: #fffdf9;
+    color: #28231c;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.customer-search-bar input:focus {
+    border-color: #e0a106;
+}
+
+.customer-search-bar button {
+    min-width: 90px;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: #f5b91d;
+    color: #3f300c;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.customer-search-bar button:hover {
+    background: #e9aa09;
+}
