@@ -12,7 +12,7 @@ import "./App.css";
 import Customer from "./pages/Customer";
 import MyPage from "./pages/MyPage";
 import MyPageEdit from "./pages/MyPageEdit";
-import Vat from "./pages/Vat"
+import Vat from "./pages/vat"
 import FindPassword from "./pages/FindPassword";
 import FindId from "./pages/Findld";
 import ProtectedRoute from "./ProtectedRoute";
