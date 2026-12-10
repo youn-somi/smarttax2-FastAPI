@@ -18,3 +18,14 @@
 공공데이터포털 국세청 사업자 상태 확인 API(status, POST 방식) 연동 완료
 공백 입력 후 중복확인 통과하던 버그 → 2차 문지기(공백/등록여부 검증) 로 해결
 전자세금계산서 발행용 이메일·담당자 정보 추가 및 환경변수/YAML(api-key: ${NTS_API_KEY}) 설정
+.
+
+## 관심이 있을 때 : cloudflare : 터널 사용, 도메인(500원, DNS 연결), 
+netlify(front 연결), supabase(postgresql기반, severless) =>ok
+.env : 로컬에서 netlify, supabase의 토큰, chatgpt등 api 등록
+netlify : 환경변수(enivronment variables에서 별도 토큰 또는 chatgpt 등 api 등록), 임시 도메인
+
+## cloudflare : 도메인을 구입한 곳에서 netlify --> cloudflare로 DNS 변경
+
+내 컴퓨터에서만 테스트하기: 지금 있는 으로 실행해서 으로 들어가 보세요.start_all.batlocalhost:5173
+인터넷에서도 되게 만들기: "뒤에서 일하는 부분"을 Netlify로 옮겨 드릴게요. 처음에는 회원가입, 중복확인, 로그인부터 옮길 수 있어요. 작업이 좀 크지만 제가 해드릴 수 있어요.
