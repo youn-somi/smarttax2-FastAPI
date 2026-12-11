@@ -65,7 +65,8 @@ public class SecurityConfig {
                                 "/api/invoices",
                                 "/api/invoices/**",
                                 "/api/customers/**",
-                                "/api/invoices/page"
+                                "/api/invoices/page",
+                                "/error"
 
 
                         ).permitAll()
