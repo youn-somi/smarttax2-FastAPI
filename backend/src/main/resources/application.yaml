@@ -3,10 +3,10 @@ spring:
     name: smarttax
 
   datasource:
-    url: jdbc:mysql://localhost:3307/smarttax
-    username: root
-    password: 1111
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
 
 
   #update	필요한 부분만 수정	✅ 유지
