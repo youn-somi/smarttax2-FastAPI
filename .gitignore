@@ -11,3 +11,4 @@ out/
 *.class
 dist/
   
+# 임시 백업 폴더\n.cortex_backup_src/
