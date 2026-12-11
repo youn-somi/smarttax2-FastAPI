@@ -12,7 +12,7 @@ function InvoiceDetail() {
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    fetch(`http://localhost:8080/api/invoices/${id}`, {
+    fetch(`/api/invoices/${id}`, {
       method: "GET",
       headers: {
         Authorization: "Bearer " + token,

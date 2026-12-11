@@ -43,7 +43,7 @@ function Customer() {
       return
     } try {
       const response =  await axios.get(
-        "http://localhost:8080/api/customers/check-businessNumber?businessNumber=" + businessNumber)
+        "/api/customers/check-businessNumber?businessNumber=" + businessNumber)
       if(response.data === true ) {
         setBusinessNumberChecked(false)
         alert("이미 등록된 사업자번호입니다.")
@@ -73,7 +73,7 @@ function Customer() {
       const token = localStorage.getItem("token");
 
       await axios.post(
-        "http://localhost:8080/api/customers",
+        "/api/customers",
         {
           companyName: companyName,
           ceoName: ceoName,

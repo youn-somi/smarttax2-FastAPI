@@ -11,7 +11,7 @@ function CustomerDetail() {
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    fetch(`http://localhost:8080/api/customers/${id}`, {
+    fetch(`/api/customers/${id}`, {
       method: "GET",
       headers: {
         Authorization: "Bearer " + token

@@ -23,7 +23,7 @@ function InvoiceList() {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await axios.get("http://localhost:8080/api/invoices", {
+      const response = await axios.get("/api/invoices", {
         headers: {
           Authorization: "Bearer " + token,
         },
@@ -65,7 +65,7 @@ function InvoiceList() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:8080/api/invoices/page",
+        "/api/invoices/page",
         {
           params: { page: currentPage, size: 10 },
           headers: {
@@ -181,7 +181,7 @@ function InvoiceList() {
       if(!window.confirm("정말 삭제하시겠습니까?")) return
       const token = localStorage.getItem("token");
 
-      await axios.delete("http://localhost:8080/api/invoices/" + id, {
+      await axios.delete("/api/invoices/" + id, {
         headers: {
           Authorization: "Bearer " + token,
         },

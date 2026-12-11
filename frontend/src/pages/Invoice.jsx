@@ -33,7 +33,7 @@ function Invoice() {
 
   try {
     const response = await axios.get(
-      "http://localhost:8080/api/invoices/check-invoiceNumber?invoiceNumber=" + invoiceNumber
+      "/api/invoices/check-invoiceNumber?invoiceNumber=" + invoiceNumber
     );
 
     if (response.data === true) {
@@ -73,7 +73,7 @@ function Invoice() {
     const token = localStorage.getItem("token");
 
     const response = await axios.get(
-      "http://localhost:8080/api/invoices/" + id,
+      "/api/invoices/" + id,
       {
         headers: {
           Authorization: "Bearer " + token,
@@ -96,7 +96,7 @@ function Invoice() {
     const token = localStorage.getItem("token");
 
     const response = await axios.get(
-      "http://localhost:8080/api/customers",
+      "/api/customers",
       {
         headers: {
           Authorization: "Bearer " + token,
@@ -178,7 +178,7 @@ function Invoice() {
     try {
       if (id) {
         await axios.put(
-          "http://localhost:8080/api/invoices/" + id,
+          "/api/invoices/" + id,
           {
             invoiceNumber: invoiceNumber,
             issueDate: issueDate,
@@ -198,7 +198,7 @@ function Invoice() {
         );
       } else {
         await axios.post(
-          "http://localhost:8080/api/invoices",
+          "/api/invoices",
           {
             invoiceNumber: invoiceNumber,
             issueDate: issueDate,

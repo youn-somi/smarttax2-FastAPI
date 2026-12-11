@@ -35,7 +35,7 @@ function Vat() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:8080/api/vats",
+        "/api/vats",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -66,7 +66,7 @@ function Vat() {
       const token = localStorage.getItem("token")
 
       const response = await axios.get (
-        "http://localhost:8080/api/vats/sum",
+        "/api/vats/sum",
         {
           headers: {
             Authorization : `Bearer ${token}`

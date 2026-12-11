@@ -10,7 +10,7 @@ function InvoiceEdit() {
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    fetch(`http://localhost:8080/api/invoices/${id}`, {
+    fetch(`/api/invoices/${id}`, {
       method: "GET",
       headers: {
         Authorization: "Bearer " + token
@@ -30,7 +30,7 @@ function InvoiceEdit() {
   const updateInvoice = () => {
     const token = localStorage.getItem("token");
 
-    fetch(`http://localhost:8080/api/invoices/${id}`, {
+    fetch(`/api/invoices/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

@@ -18,7 +18,7 @@ function CustomerList() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:8080/api/customers",
+        "/api/customers",
         {
           params: {
             page: page,
@@ -50,7 +50,7 @@ function CustomerList() {
       const token = localStorage.getItem("token")
 
       const response = await axios.get(
-        "http://localhost:8080/api/customers/search?companyName=" + searchName,
+        "/api/customers/search?companyName=" + searchName,
         {
           headers : {
             Authorization: "Bearer " + token,
@@ -84,7 +84,7 @@ function CustomerList() {
       const token = localStorage.getItem("token");
 
       await axios.delete(
-        "http://localhost:8080/api/customers/" + id,
+        "/api/customers/" + id,
         {
           headers: {
             Authorization: "Bearer " + token,

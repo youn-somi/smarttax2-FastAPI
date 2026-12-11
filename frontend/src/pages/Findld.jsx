@@ -14,7 +14,7 @@ function FindId() {
     }
     try {
       const response = await axios.post (
-        "http://localhost:8080/api/users/find-id",
+        "/api/users/find-id",
         {params : {email: email}}
       )
 

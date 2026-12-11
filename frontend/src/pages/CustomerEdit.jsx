@@ -23,7 +23,7 @@ function CustomerEdit() {
                 const token = localStorage.getItem("token");
 
                 const response = await axios.get(
-                    "http://localhost:8080/api/customers/" + id,
+                    "/api/customers/" + id,
                     {
                         headers: {
                             Authorization: "Bearer " + token
@@ -82,7 +82,7 @@ function CustomerEdit() {
             const token = localStorage.getItem("token");
 
             await axios.put(
-                "http://localhost:8080/api/customers/" + id,
+                "/api/customers/" + id,
                 {
                     companyName: companyName,
                     ceoName: ceoName,
