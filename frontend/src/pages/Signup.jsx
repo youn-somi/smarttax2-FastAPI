@@ -26,10 +26,19 @@ function Signup() {
       return 
     } 
  
-    fetch(`/api/users/check-userId?userId=${formData.userId}`) 
-    .then ((res)=> res.json()) 
-    .then ((data) =>  { 
-      if(data === true) { 
+    fetch(`/api/users/check-userId?userId=${encodeURIComponent(formData.userId)}`) 
+    .then ((res)=> {
+      if (!res.ok) {
+        throw new Error("서버 응답 오류: " + res.status)
+      }
+      return res.text()
+    })
+    .then ((text) =>  { 
+      const value = text.trim()
+      if (value !== "true" && value !== "false") {
+        throw new Error("예상치 못한 응답: " + value.slice(0, 50))
+      }
+      if (value === "true") { 
         setUserIdChecked(false) 
         setUserIdMessage("이미 사용 중인 아이디입니다.") 
         alert("이미 사용 중인 아이디입니다.") 
@@ -39,7 +48,11 @@ function Signup() {
         alert("사용 가능한 아이디입니다.") 
       } 
     }) 
-    .catch((err) => console.error("check error:", err)) 
+    .catch((err) => {
+      console.error("check error:", err)
+      setUserIdChecked(false)
+      alert("중복확인에 실패했습니다. 잠시 후 다시 시도해 주세요.")
+    }) 
   } 
  
  
