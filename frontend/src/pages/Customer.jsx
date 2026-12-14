@@ -163,7 +163,7 @@ function Customer() {
               <input
               type="email"
               value={email}
-              onChange={(e)=> setEemail(e.target.value)}
+              onChange={(e)=> setEmail(e.target.value)}
               />
               
             </div>
