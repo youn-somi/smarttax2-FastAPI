@@ -3,16 +3,21 @@ import { useNavigate } from "react-router-dom"
 import DaumPostcode from "react-daum-postcode"
 import "./MyPageEdit.css"
 
+// [이슈해결] 마이페이지 수정·회원 탈퇴 화면 — 기존 내 정보를 불러와 폼에 채우고, 도로명 주소 상세(법정동·건물명) 조합, 선택적 비밀번호 변경(`PUT`), 탈퇴 시 토큰 삭제(`DELETE`)를 처리함
 function MyPageEdit() {
+  // 수정 폼 상태 (비밀번호는 변경할 때만 입력하도록 초기값을 빈 문자열로 둠)
   const [user, setUser] = useState({
     name: "",
     email: "",
     address: "",
     password: ""
   })
+  // 주소 검색 팝업(`DaumPostcode`) 표시 여부
   const [isAddressOpen, setIsAddressOpen] = useState(false)
+  // 수정 완료 또는 탈퇴 후 화면 이동을 위한 화면 전환 도구
   const navigate = useNavigate()
 
+  // [이슈해결] 화면 최초 진입 시 저장된 토큰으로 내 정보를 불러오고, 이름 필드명 차이(`userName`/`name`)와 빈 값 폴백을 맞춰 입력칸에 채움
   useEffect(() => {
     const token = localStorage.getItem("token")
 
@@ -36,7 +41,7 @@ function MyPageEdit() {
       .catch((err) => console.error("마이페이지 정보 조회 에러:", err))
   }, [])
 
-  // 카카오 주소 선택 완료 시 실행
+  // [이슈해결] 카카오 주소 선택 완료 핸들러 — 도로명(`R`) 선택 시 법정동명(`bname`)과 건물명(`buildingName`)을 괄호로 덧붙여 완성된 주소를 반영하고 검색창을 닫음
   const handleCompleteAddress = (data) => {
     let fullAddress = data.address
     let extraAddress = ""
@@ -59,11 +64,11 @@ function MyPageEdit() {
     setIsAddressOpen(false)
   }
 
-  // [PUT] 수정 완료 버튼 동작
+  // [이슈해결] 내 정보 수정(`PUT`) — 새 비밀번호를 입력하지 않았을 때는 `password` 키를 빼고 보내 기존 비밀번호가 빈 값으로 덮어써지는 것을 막으며, 서버 오류 메시지도 함께 안내함
   const handleUpdate = () => {
     const token = localStorage.getItem("token")
 
-    // 백엔드로 보낼 데이터 정리
+    // 비밀번호 미입력 시 페이로드에서 제외해 기존 비밀번호 유지 의도를 명확히 전달
     const updatePayload = {
       name: user.name,
       email: user.email,
@@ -87,6 +92,7 @@ function MyPageEdit() {
           alert("수정이 완료되었습니다!")
           navigate("/mypage")
         } else {
+          // 오류 응답 본문이 JSON이 아니어도 `catch(() => null)`로 파싱 실패를 막음
           const errorData = await response.json().catch(() => null)
           alert(
             `수정에 실패했습니다. ${
@@ -98,7 +104,7 @@ function MyPageEdit() {
       .catch((error) => console.error("Update error:", error))
   }
 
-  // [DELETE] 회원 탈퇴 동작
+  // [이슈해결] 회원 탈퇴(`DELETE`) — 확인창(`confirm`)으로 실수 탈퇴를 막고, 탈퇴 성공 시 로컬 스토리지의 로그인 토큰을 지운 뒤 홈 화면(`/`)으로 이동함
   const handleDelete = () => {
     if (!window.confirm("정말로 탈퇴하시겠습니까?")) return
 
@@ -147,7 +153,7 @@ function MyPageEdit() {
               />
             </div>
 
-            {/* 비밀번호 입력 항목 */}
+            {/* 비밀번호 입력 항목 (공백으로 두면 기존 비밀번호 유지) */}
             <div className="input-field">
               <label className="input-label">비밀번호 (변경 시에만 입력)</label>
               <input
@@ -181,7 +187,7 @@ function MyPageEdit() {
               />
             </div>
 
-            {/* 주소 입력 항목 + 주소 검색 버튼 */}
+            {/* 주소 입력 항목 + 주소 검색 팝업 토글 버튼 */}
             <div className="input-field">
               <label className="input-label">주소</label>
               <div className="address-input-wrapper">
@@ -201,7 +207,7 @@ function MyPageEdit() {
                 </button>
               </div>
 
-              {/* 카카오 주소 검색 팝업창 레이어 */}
+              {/* 주소 검색 팝업창 레이어 */}
               {isAddressOpen && (
                 <div className="postcode-container">
                   <DaumPostcode onComplete={handleCompleteAddress} />

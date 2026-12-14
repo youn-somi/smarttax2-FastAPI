@@ -3,12 +3,12 @@ package com.smarttax.controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-//"이 클래스는 API 주소를 관리하는 컨트롤러입니다."
+// 첫 화면 주소로 들어올 때 응답을 내보내는 창구
 @RestController
 
 
 public class HomeController {
-    //이 주소로 들어오면 아래 함수를 실행해
+    // 맨 앞 주소로 들어오면 "홈" 글자를 돌려줌 (서버 살아있는지 확인할 때도 쓰임)
     @GetMapping("/")
     public String  home() {
         return  "홈";

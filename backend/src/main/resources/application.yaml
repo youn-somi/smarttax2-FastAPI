@@ -1,14 +1,17 @@
 spring:
   application:
+    # 스마트택스(SmartTax) 애플리케이션 이름 — 로그와 실행 환경에서 이 서비스를 구분하는 이름표
     name: smarttax
 
+  # [이슈해결] DB 접속 주소·계정·비밀번호를 코드에 직접 적지 않고 환경변수에서 주입받아, 환경별(로컬·배포) 설정 분리와 보안 유출 방지를 동시에 해결
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
     password: ${SPRING_DATASOURCE_PASSWORD}
+    # PostgreSQL 데이터베이스와 연결하기 위한 드라이버 지정
     driver-class-name: org.postgresql.Driver
 
-
+  # [이슈해결] 테이블 스키마 자동 반영 옵션 안내 — 개발 중 엔티티 변경을 반영하되 기존 데이터가 지워지지 않도록 `update`를 사용 (운영 배포 시에는 `validate` 또는 `none` 전환 검토 권장)
   #update	필요한 부분만 수정	✅ 유지
   #create	전부 지우고 새로 생성	❌ 삭제
   #create-drop	실행 시 생성, 종료 시 삭제	❌ 종료하면 삭제
@@ -17,7 +20,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+    # [이슈해결] 실행되는 실제 SQL 문을 콘솔에 출력해 쿼리 동작과 페이징·동적 조회가 의도대로 나가는지 확인 (운영 환경에서는 로그 과다 방지를 위해 끄는 것 검토)
     show-sql: true
 
+# [이슈해결] 국세청 사업자등록 상태 조회 API 인증키 — 민감한 키 값을 소스에 노출하지 않고 환경변수(`${NTS_API_KEY}`)로 받아 외부 조회에 사용
 nts:
   api-key: ${NTS_API_KEY}

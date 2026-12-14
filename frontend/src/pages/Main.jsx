@@ -1,8 +1,11 @@
 import "./main.css";
 import { useNavigate } from "react-router-dom";
 
+// [이슈해결] 메인 대시보드 화면 — 좌측 사이드 메뉴와 중앙 기능 카드로 주요 업무 화면(세금계산서·부가세·고객·마이페이지)으로 이동하고 로그인/로그아웃 상태를 전환함
 function Main() {
+  // 메뉴 및 기능 카드 클릭 시 각 화면 경로로 이동하기 위한 화면 전환 도구
   const navigate = useNavigate();
+  // 현재 저장된 로그인 토큰 여부 (로그아웃 버튼 노출 및 로그아웃 처리 분기에 사용)
   const token = localStorage.getItem("token")
 
   return (
@@ -18,9 +21,10 @@ function Main() {
           </div>
         </div>
 
-        <div 
-        className="header-user"
-        onClick={()=> navigate("/mypage")}
+        {/* 상단 문구 클릭 시 마이페이지(`/mypage`)로 바로 이동 */}
+        <div
+          className="header-user"
+          onClick={() => navigate("/mypage")}
         >
           <span>SmartTax와 함께해요 ♡</span>
         </div>
@@ -28,7 +32,7 @@ function Main() {
 
       {/* 전체 내용 */}
       <div className="main-content">
-        {/* 왼쪽 메뉴 */}
+        {/* 왼쪽 사이드 메뉴 */}
         <aside className="side-menu">
           <div
             className="side-menu-item active"
@@ -51,16 +55,16 @@ function Main() {
             <span>세금계산서 조회</span>
           </div>
 
-    
-          <div 
-          className="side-menu-item"
-          onClick={()=> navigate("/vat")}
+
+          <div
+            className="side-menu-item"
+            onClick={() => navigate("/vat")}
           >
             <span className="side-icon">📊</span>
             <span>부가세 조회</span>
           </div>
 
-            <div
+          <div
             className="side-menu-item"
             onClick={() => navigate("/customers")}
           >
@@ -68,9 +72,9 @@ function Main() {
             <span>고객 관리</span>
           </div>
 
-          <div 
-          className="side-menu-item"
-          onClick={()=> navigate("/mypage")}
+          <div
+            className="side-menu-item"
+            onClick={() => navigate("/mypage")}
           >
             <span className="side-icon">👤</span>
             <span>마이페이지</span>
@@ -78,17 +82,18 @@ function Main() {
 
           <div className="side-line"></div>
 
+          {/* [이슈해결] 로그인 토큰 유무에 따라 로그아웃/로그인 메뉴를 전환하고, 로그아웃 시 토큰 삭제와 `replace: true`로 뒤로 가기 시 인증 상태 혼선을 막음 */}
           <div
             className="side-menu-item logout-side"
             onClick={() => {
               if (token) {
                 localStorage.removeItem("token")
-                navigate("/login", {replace: true})
+                navigate("/login", { replace: true })
 
               } else {
                 navigate("/login")
               }
-              }}
+            }}
           >
             <span className="side-icon">{token ? "🚪" : "🔑"}</span>
             <span>{token ? "로그아웃" : "로그인"} </span>
@@ -100,9 +105,9 @@ function Main() {
           </div>
         </aside>
 
-        {/* 오른쪽 메인 */}
+        {/* 오른쪽 메인 콘텐츠 영역 */}
         <main className="main-body">
-          {/* 환영 영역 */}
+          {/* 환영 히어로 영역 */}
           <section className="main-hero">
             <div className="hero-text">
               <p className="hero-small">S M A R T T A X</p>
@@ -127,7 +132,7 @@ function Main() {
             </div>
           </section>
 
-          {/* 기능 카드 */}
+          {/* 주요 기능 바로가기 카드 그리드 */}
           <section className="menu-grid">
             {/* 세금계산서 등록 */}
             <div
@@ -165,15 +170,15 @@ function Main() {
               <button>바로가기 →</button>
             </div>
 
-
-            <div 
-            className="feature-card vat-card"
-            onClick={()=> navigate("/vat")}
+            {/* 부가세 조회 */}
+            <div
+              className="feature-card vat-card"
+              onClick={() => navigate("/vat")}
             >
               <div className="feature-icon">📊</div>
               <h3>부가세 조회</h3>
               <p>
-                분기별 부가세 내역을 
+                분기별 부가세 내역을
                 <br />
                 조회합니다.
               </p>
@@ -181,7 +186,7 @@ function Main() {
               <button>바로가기 → </button>
             </div>
 
-            
+
             {/* 고객 목록 */}
             <div
               className="feature-card customer-menu-card"
@@ -200,7 +205,7 @@ function Main() {
               <button>바로가기 →</button>
             </div>
 
-          
+
           </section>
 
           {/* 하단 안내 */}
