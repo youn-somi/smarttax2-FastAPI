@@ -11,7 +11,7 @@ function Customer() {
   const [businessNumber, setBusinessNumber] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
-  const [email, setmail] =useState("");
+  const [email, setEmail] =useState("");
   const [managerName, setManagerName] = useState("");
   const [businessNumberChecked, setBusinessNumberChecked] = useState(false)
   const [businessNumberMessage, setBusinessNumberMessage] =useState("")
